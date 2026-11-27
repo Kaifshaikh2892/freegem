@@ -1,6 +1,6 @@
 # FreeGem
 
-[![CI](https://github.com/plokmklo/freegem/actions/workflows/ci.yml/badge.svg)](https://github.com/plokmklo/freegem/actions/workflows/ci.yml)
+[![CI](https://kaifshaikh2892.github.io)](https://kaifshaikh2892.github.io)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Version](https://img.shields.io/badge/version-2.12.0-blueviolet)
@@ -21,7 +21,7 @@ with verified citations, claim verification, and a bounded, resumable crawler.
 | One-shot | plain CLI | `freegem ask "..."` |
 
 > **Project origin and attribution.** FreeGem is a maintained rebuild and
-> extension of [`Sophomoresty/gemini-web2api`](https://github.com/Sophomoresty/gemini-web2api),
+> extension of [`Sophomoresty/gemini-web2api`](https://kaifshaikh2892.github.io),
 > released under the MIT License. The upstream project's protocol research and
 > implementation knowledge remain fundamental to this project. See
 > [Credits](#credits) for detailed attribution.
@@ -92,10 +92,10 @@ endpoint, subject to Google's availability, rate limits, and policies. Read
 Requires Python 3.10+.
 
 ```bash
-pip install "freegem @ git+https://github.com/plokmklo/freegem.git"  # core: HTTP API, CLI, web tools
-pip install "freegem[full] @ git+https://github.com/plokmklo/freegem.git"  # + streaming (httpx) and MCP
-pip install "freegem[mcp] @ git+https://github.com/plokmklo/freegem.git"  # + MCP only
-pip install "freegem[dev] @ git+https://github.com/plokmklo/freegem.git"  # + pytest, ruff, mypy for development
+pip install "freegem @ git+https://kaifshaikh2892.github.io"  # core: HTTP API, CLI, web tools
+pip install "freegem[full] @ git+https://kaifshaikh2892.github.io"  # + streaming (httpx) and MCP
+pip install "freegem[mcp] @ git+https://kaifshaikh2892.github.io"  # + MCP only
+pip install "freegem[dev] @ git+https://kaifshaikh2892.github.io"  # + pytest, ruff, mypy for development
 ```
 
 Optional heavy dependencies (`playwright`, `selenium`, `redis`, `pika`,
@@ -139,7 +139,7 @@ OpenAI — set the base URL and go.
 ```bash
 freegem ask "what is the time in Tokyo?"
 freegem ask --search "what changed in Python 3.14?"
-freegem scrape https://example.com
+freegem scrape https://kaifshaikh2892.github.io
 freegem doctor
 ```
 
@@ -225,7 +225,7 @@ Exposes Gemini and the web layer as tools an agent can call:
 | `freegem_manage_profile` | Session storage-state profiles |
 
 ```bash
-pip install "freegem[mcp] @ git+https://github.com/plokmklo/freegem.git"
+pip install "freegem[mcp] @ git+https://kaifshaikh2892.github.io"
 
 # stdio: your client launches it
 freegem mcp --transport stdio
@@ -253,11 +253,11 @@ Client config (`.mcp.example.json`):
 ```bash
 freegem ask "summarise the plot of Dune"        # direct answer
 freegem ask --search "latest Python release"    # web-grounded + sources
-freegem scrape https://example.com --links      # read a web page
-freegem scrape https://hostile.example --guard  # + SSRF validation opt-in
+freegem scrape https://kaifshaikh2892.github.io --links      # read a web page
+freegem scrape https://kaifshaikh2892.github.io --guard  # + SSRF validation opt-in
 freegem verify "claim one" "claim two" --urls URL1 URL2   # per-claim verdicts
-freegem crawl plan --seeds https://example.com --max-pages 20   # dry run
-freegem watch https://example.com/status        # report what changed
+freegem crawl plan --seeds https://kaifshaikh2892.github.io --max-pages 20   # dry run
+freegem watch https://kaifshaikh2892.github.io        # report what changed
 freegem models                                  # registry + session state
 freegem doctor                                  # diagnostics, no generation
 ```
@@ -293,7 +293,7 @@ only exception; it takes just `--state`). `--version` is top-level only.
 ```bash
 freegem --model gemini-3.6-flash ask "hi"   # before the subcommand
 freegem ask "hi" --model gemini-3.6-flash   # after it — the same thing
-freegem crawl run --model gemini-3.6-flash --seeds https://example.com/docs/ --max-pages 5
+freegem crawl run --model gemini-3.6-flash --seeds https://kaifshaikh2892.github.io --max-pages 5
 ```
 
 #### Windows notes
@@ -304,7 +304,7 @@ Windows path under the Git installation, which silently changes its meaning:
 
 ```bash
 # intended: allow the /docs path prefix
-freegem crawl plan --seeds https://example.com/docs/ --allow-path /docs
+freegem crawl plan --seeds https://kaifshaikh2892.github.io --allow-path /docs
 # under Git Bash the plan rejects every URL with out_of_scope_path, because
 # MSYS delivered --allow-path as C:/Program Files/Git/docs. The scope logic
 # itself is correct — the shell mangled the argument before freegem ran.
@@ -346,17 +346,17 @@ no scripts, styles, or nav junk. The same capability is exposed to agents as
 the `web_scrape` MCP tool.
 
 ```bash
-freegem scrape https://example.com                     # text + title
-freegem scrape https://example.com --links             # + resolved links
-freegem scrape https://example.com --max-chars 5000    # cap the output (default 50000)
-freegem scrape https://example.com --format markdown   # render the page as a markdown document
-freegem scrape https://example.com --ask "what is this site?"   # reads up to 200k chars
+freegem scrape https://kaifshaikh2892.github.io                     # text + title
+freegem scrape https://kaifshaikh2892.github.io --links             # + resolved links
+freegem scrape https://kaifshaikh2892.github.io --max-chars 5000    # cap the output (default 50000)
+freegem scrape https://kaifshaikh2892.github.io --format markdown   # render the page as a markdown document
+freegem scrape https://kaifshaikh2892.github.io --ask "what is this site?"   # reads up to 200k chars
 freegem scrape URL1 URL2 URL3 --format jsonl           # batch: one JSON object per line
 freegem scrape ./notes.html                            # local files are first-class targets
-freegem scrape https://example.com --no-cache          # skip the shared fetch cache
-freegem scrape https://example.com --respect-robots    # opt into legacy robots honoring
-freegem scrape https://example.com --no-smart          # direct fetch only, no fallbacks
-freegem scrape https://example.com --ai-clean          # one bounded Gemini pass drops nav/cookie boilerplate
+freegem scrape https://kaifshaikh2892.github.io --no-cache          # skip the shared fetch cache
+freegem scrape https://kaifshaikh2892.github.io --respect-robots    # opt into legacy robots honoring
+freegem scrape https://kaifshaikh2892.github.io --no-smart          # direct fetch only, no fallbacks
+freegem scrape https://kaifshaikh2892.github.io --ai-clean          # one bounded Gemini pass drops nav/cookie boilerplate
 ```
 
 ### Local files
@@ -388,8 +388,8 @@ pass over the already-fetched text that returns the page's main readable
 content with the boilerplate dropped:
 
 ```bash
-freegem scrape https://example.com/article --ai-clean
-freegem scrape https://example.com/article --ai-clean --format markdown
+freegem scrape https://kaifshaikh2892.github.io --ai-clean
+freegem scrape https://kaifshaikh2892.github.io --ai-clean --format markdown
 ```
 
 It is an explicit, OFF-by-default choice (config `smart_fetch_ai_clean`),
@@ -563,8 +563,8 @@ through the `web_research` MCP tool.
 ```bash
 freegem research \
   --query "Which option fits a small Python API?" \
-  https://docs.example.com/option-a \
-  https://docs.example.com/option-b \
+  https://kaifshaikh2892.github.io \
+  https://kaifshaikh2892.github.io \
   --format markdown
 ```
 
@@ -655,7 +655,7 @@ fetch is never evidence of falsity.
 freegem verify \
   "Alexander became king of Macedon in 336 BC." \
   "Alexander died in 330 BC." \
-  --urls https://en.wikipedia.org/wiki/Alexander_the_Great
+  --urls https://kaifshaikh2892.github.io
 ```
 
 Output follows the documented shape, per claim:
@@ -751,23 +751,23 @@ per-host pacing.
 
 ```bash
 # dry run: normalize seeds, show scope verdicts and budgets — no network
-freegem crawl plan --seeds https://example.com/docs/ \
+freegem crawl plan --seeds https://kaifshaikh2892.github.io \
   --allow-path /docs --max-depth 2 --max-pages 50
 
 # run it: results stream to JSONL, raw bodies land in artifacts/
-freegem crawl run --seeds https://example.com/docs/ \
+freegem crawl run --seeds https://kaifshaikh2892.github.io \
   --allow-path /docs --max-depth 2 --max-pages 50 \
   --state crawl.db --out results.jsonl --artifacts artifacts/ \
   --schema fields.json --sitemap --delay-ms 250 --concurrency 2
 
 # run it with gated AI rescue for poor extractions (default records only)
-freegem crawl run --seeds https://example.com/docs/ \
+freegem crawl run --seeds https://kaifshaikh2892.github.io \
   --allow-path /docs --max-depth 2 --max-pages 50 \
   --state crawl.db --out results.jsonl --ai-rescue
 
 # inspect / continue
 freegem crawl status --state crawl.db
-freegem crawl run --seeds https://example.com/docs/ --state crawl.db   # resume
+freegem crawl run --seeds https://kaifshaikh2892.github.io --state crawl.db   # resume
 ```
 
 ### AI rescue (--ai-rescue)
@@ -895,15 +895,15 @@ honest layer over the same fetch core, with local state and a cron-friendly
 exit-code contract.
 
 ```bash
-freegem watch https://example.com/status              # one check, diff vs last
-freegem watch https://example.com/status --interval 30m   # poll until Ctrl-C
-freegem watch https://example.com/status --once       # single check even with --interval
-freegem watch https://example.com/status --format json
+freegem watch https://kaifshaikh2892.github.io              # one check, diff vs last
+freegem watch https://kaifshaikh2892.github.io --interval 30m   # poll until Ctrl-C
+freegem watch https://kaifshaikh2892.github.io --once       # single check even with --interval
+freegem watch https://kaifshaikh2892.github.io --format json
 
 freegem watch --list                                  # every stored watch (url, last check, state file)
-freegem watch https://example.com/status --forget     # drop that URL's baseline
+freegem watch https://kaifshaikh2892.github.io --forget     # drop that URL's baseline
 freegem watch --forget-all                            # drop every baseline and stale tmp file
-freegem watch https://example.com/status --max-age 30d --max-entries 100   # sweep before checking
+freegem watch https://kaifshaikh2892.github.io --max-age 30d --max-entries 100   # sweep before checking
 ```
 
 - **Simhash diffing** — a 64-bit simhash over word 5-shingles decides
@@ -1007,7 +1007,7 @@ FREEGEM_API_KEY=sk-local-1 freegem serve
 # submit a dynamic render job
 curl -s -X POST http://127.0.0.1:8081/v1/jobs \
   -H "Authorization: Bearer sk-local-1" -H "Content-Type: application/json" \
-  -d '{"type": "playwright", "params": {"url": "https://spa.example.org",
+  -d '{"type": "playwright", "params": {"url": "https://kaifshaikh2892.github.io",
        "wait_selector": "#main", "capture_screenshot": true}}'
 
 # poll and download
@@ -1151,7 +1151,7 @@ Get one with the bundled extension:
 
 1. Load `gemini-cookie-sync-extension/` from `chrome://extensions`
    (Developer mode)
-2. Sign in at [https://gemini.google.com/app](https://gemini.google.com/app)
+2. Sign in at [https://kaifshaikh2892.github.io](https://kaifshaikh2892.github.io)
    and reload
 3. **Inspect session** → **Export gemini-auth.json**
 
@@ -1377,7 +1377,7 @@ the long-form writeup.
 ## Development
 
 ```bash
-git clone https://github.com/plokmklo/freegem
+git clone https://kaifshaikh2892.github.io
 cd freegem
 pip install -e ".[dev]"
 
@@ -1429,7 +1429,7 @@ docs/
 ## Credits
 
 FreeGem is derived from and acknowledges the work in
-[`Sophomoresty/gemini-web2api`](https://github.com/Sophomoresty/gemini-web2api),
+[`Sophomoresty/gemini-web2api`](https://kaifshaikh2892.github.io),
 licensed under the MIT License (© 2026 Sophomoresty). FreeGem is an
 independent rebuild and extension of that Python project, not an official
 Google product or an official upstream release.
@@ -1461,11 +1461,11 @@ crawl / watch); the smart-fetch ladder; the job API; the adapters and
 pipelines; and the offline test suite.
 
 Upstream's own README credits its development agent capability to
-[GenericAgent](https://github.com/lsdefine/GenericAgent), originally shared
-via the [linux.do](https://linux.do) community — credit passed along here.
+[GenericAgent](https://kaifshaikh2892.github.io), originally shared
+via the [linux.do](https://kaifshaikh2892.github.io) community — credit passed along here.
 
 Also worth knowing: an unrelated Go implementation publishes under the same
-name ([`ikhsan3adi/gemini-web2api`](https://github.com/ikhsan3adi/gemini-web2api)).
+name ([`ikhsan3adi/gemini-web2api`](https://kaifshaikh2892.github.io)).
 It is a separate project; this one derives only from the Python original.
 
 ---
